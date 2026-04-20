@@ -1,0 +1,39 @@
+plugin:
+  name: "Simple Illegal Blocker"
+  version: "1.0.0"
+
+language-detection:
+  enabled: true
+  case-insensitive: true
+  partial-word-matching: true
+  default-punishment-command: "mute {player} {hours}h"
+  default-warn-message: "&c[BLOCKED] &fInappropriate language."
+  default-admin-alert: "&4[ALERT] &e{player} &cused forbidden language: &f{word}"
+
+  prohibited-words:
+    "badword": 0 # duration in hours.
+    "swear": 24
+
+combat:
+  enabled: true
+
+  timer:
+    duration: 20
+    reset-on-damage: true
+
+  commands:
+    restriction-type: "all"
+    disabled-commands:
+      - "/home"
+      - "/warp"
+      - "/tpa"
+      - "/logout"
+      - "/quit"
+
+    warning-message: "&c[COMBAT] &fYou are in combat."
+
+  logout-punishment:
+    enabled: true
+    punishment-command: "tempban {player} {hours}h"
+    duration: 24
+    alert-message: "&4[VIOLATION] &e{player} &clogged out during combat!"

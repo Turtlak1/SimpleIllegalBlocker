@@ -1,0 +1,81 @@
+plugins {
+    id 'java'
+    id 'com.gradleup.shadow' version '8.3.5'
+}
+
+group = 'com.sib'
+version = '1.0.0'
+description = 'Simple Illegal Blocker - Language filter and combat logging prevention'
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'papermc'
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+    maven {
+        name = 'sonatype'
+        url = 'https://oss.sonatype.org/content/groups/public/'
+    }
+}
+
+dependencies {
+    // Paper API (1.20.4)
+    compileOnly 'io.papermc.paper:paper-api:1.20.4-R0.1-SNAPSHOT'
+
+    // Logging
+    implementation 'org.slf4j:slf4j-api:2.0.9'
+
+    // JSON processing (for config if needed)
+    implementation 'com.google.code.gson:gson:2.10.1'
+
+    // Database drivers
+    implementation 'mysql:mysql-connector-java:8.0.33'
+    implementation 'org.xerial:sqlite-jdbc:3.44.0.0'
+
+    // Connection pooling
+    implementation 'com.zaxxer:HikariCP:5.0.1'
+
+    // Testing
+    testImplementation platform('org.junit:junit-bom:5.9.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    options.compilerArgs.addAll([
+            '--enable-preview',
+            '-Xlint:unchecked',
+            '-Xlint:deprecation'
+    ])
+}
+
+tasks.withType(JavaExec) {
+    jvmArgs('--enable-preview')
+}
+
+shadowJar {
+    // relocate 'com.zaxxer.hikari', 'com.sib.libs.hikari'
+    // relocate 'com.mysql', 'com.sib.libs.mysql'
+    // relocate 'org.sqlite', 'com.sib.libs.sqlite'
+
+    manifest {
+        attributes 'Multi-Release': 'true'
+    }
+}
+
+build.dependsOn shadowJar
+
+test {
+    useJUnitPlatform()
+    jvmArgs('--enable-preview')
+}
+
+
+
